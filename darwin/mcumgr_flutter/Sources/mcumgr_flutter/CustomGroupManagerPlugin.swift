@@ -103,9 +103,12 @@ extension CustomGroupManagerPlugin: ConnectionObserver {
         guard let (remoteId, _) = transports.first(where: { $0.value === transport }) else {
             return
         }
+        // McuMgrTransportState is no longer Equatable since `.disconnected(expected:)`.
+        var connected = false
+        if case .connected = state { connected = true }
         DispatchQueue.main.async { [weak self] in
             self?.connectionStateStreamHandler.onEvent(
-                ConnectionStateEvent(remoteId: remoteId, connected: state == .connected)
+                ConnectionStateEvent(remoteId: remoteId, connected: connected)
             )
         }
     }

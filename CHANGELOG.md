@@ -1,3 +1,6 @@
+## 0.10.2
+- Updated iOS/macOS `iOSMcuManagerLibrary` to 1.15.2 and adapted to its API changes (new `FirmwareUpgradeState.cancelled`, `McuMgrTransportState.disconnected(expected:)`, removed `McuManager.DEFAULT_SEND_TIMEOUT_SECONDS`).
+
 ## 0.10.1
 - Fix Android image index in firmware slot responses (#188).
 - Migrated to build-in Kotlin from AGP 9 (#189).

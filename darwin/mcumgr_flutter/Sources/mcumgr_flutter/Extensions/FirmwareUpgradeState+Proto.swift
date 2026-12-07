@@ -29,6 +29,8 @@ extension FirmwareUpgradeState {
         case .eraseAppSettings: return .eraseAppSettings
         case .bootloaderInfo: return .bootloaderInfo
         case .resetIntoFirmwareLoader: return .resetIntoFirmwareLoader
+        // No proto counterpart; cancellation is reported via `canceled` in upgradeDidCancel.
+        case .cancelled: return .none
         }
     }
 }
