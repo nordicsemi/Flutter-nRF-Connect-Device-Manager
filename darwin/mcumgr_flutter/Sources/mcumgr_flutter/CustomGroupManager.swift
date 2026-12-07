@@ -55,7 +55,8 @@ enum CustomGroupManager {
             commandId: RawCommandId(rawValue: UInt8(truncatingIfNeeded: commandId)),
             payload: cborMap(from: payload)
         )
-        transport.send(data: packet, timeout: McuManager.DEFAULT_SEND_TIMEOUT_SECONDS, autoRetry: false, callback: callback)
+        // Former McuManager.DEFAULT_SEND_TIMEOUT_SECONDS (removed in 1.15); the new FAST_TIMEOUT is only 2 s.
+        transport.send(data: packet, timeout: 40, autoRetry: false, callback: callback)
     }
 }
 
